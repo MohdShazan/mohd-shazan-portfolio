@@ -1,0 +1,182 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-obsidian: #0a0a0a;
+  --color-surface: #141414;
+  --color-surface-hover: #191919;
+  --color-hairline: #222222;
+  --color-flame: #ff6a2b;
+  --color-ember: #e8501a;
+}
+
+@layer base {
+  html {
+    background-color: #0a0a0a;
+    color: #f5f5f4;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #0a0a0a;
+    color: #f5f5f4;
+    overflow-x: clip;
+    min-height: 100svh;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ff6a2b;
+    outline-offset: 2px;
+  }
+}
+
+/* Signature burnt-orange hero panel gradient fading into obsidian */
+.hero-flame-panel {
+  background:
+    radial-gradient(68% 72% at 18% 12%, rgba(255, 118, 52, 0.96) 0%, rgba(232, 80, 26, 0.88) 38%, rgba(124, 30, 10, 0.65) 68%, rgba(14, 10, 9, 0.96) 100%),
+    radial-gradient(56% 52% at 88% 22%, rgba(212, 62, 18, 0.62) 0%, rgba(72, 18, 8, 0.35) 55%, rgba(10, 10, 10, 0.95) 100%),
+    linear-gradient(150deg, #ff6a2b 0%, #c83a12 36%, #3f1207 70%, #0b0a0a 100%);
+}
+
+/* Vertical fluted / ribbed glass texture overlay */
+.fluted-glass {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.055) 0px,
+    rgba(255, 255, 255, 0.015) 6px,
+    rgba(0, 0, 0, 0.085) 13px,
+    rgba(0, 0, 0, 0.025) 18px,
+    rgba(255, 255, 255, 0.04) 24px
+  );
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.fluted-glass-subtle {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.008) 7px,
+    rgba(0, 0, 0, 0.075) 14px,
+    rgba(0, 0, 0, 0.02) 20px,
+    rgba(255, 255, 255, 0.03) 26px
+  );
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* Subtle warm film grain inside hero and contact panels */
+.panel-vignette {
+  background:
+    linear-gradient(180deg, rgba(10, 10, 10, 0.14) 0%, rgba(10, 10, 10, 0) 24%, rgba(10, 10, 10, 0.25) 72%, rgba(10, 10, 10, 0.88) 100%),
+    linear-gradient(90deg, rgba(10, 10, 10, 0.06) 0%, rgba(10, 10, 10, 0) 45%, rgba(10, 10, 10, 0.42) 100%);
+  pointer-events: none;
+}
+
+/* Contact rounded panel echoing hero warmth */
+.contact-flame-panel {
+  background:
+    radial-gradient(60% 80% at 15% 15%, rgba(255, 110, 44, 0.92) 0%, rgba(214, 62, 16, 0.72) 44%, rgba(56, 15, 7, 0.9) 78%, #0e0a09 100%),
+    linear-gradient(145deg, #e8501a 0%, #8f260c 48%, #120b09 100%);
+}
+
+/* Dark cards with thin border and subtle orange glow on hover */
+.portfolio-card {
+  background-color: #141414;
+  border: 1px solid #222222;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portfolio-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 106, 43, 0.45);
+  box-shadow: 0 20px 50px -24px rgba(255, 106, 43, 0.28);
+  background-color: #171616;
+}
+
+/* Marquee animation for mobile/tablet logo strip */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 24s linear infinite;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Scroll reveal utilities (GPU-composited only) */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Print styles strictly for Resume Modal */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  body > #root > div > *:not(.resume-print-root) {
+    display: none !important;
+  }
+  .resume-print-root {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+  .resume-print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    color: #111111 !important;
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .portfolio-card,
+  .portfolio-card:hover {
+    transition: none;
+    transform: none;
+  }
+}
